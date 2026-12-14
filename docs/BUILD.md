@@ -5,6 +5,7 @@
 - Docker Desktop（或兼容的 Docker 引擎），用于 aarch64 交叉编译
 - Git Bash / bash（Windows 上执行脚本）
 - Python 3（生成 gamelist.xml）
+- Windows 本机编译：Visual Studio（含 MSVC）+ CMake + vcpkg（见「Windows 本机编译」）
 
 ## 流程
 
@@ -26,10 +27,33 @@ src/<game>/assets/*                  -> dist/ports/<game>/ 与 dist/ports/images
 src/*/meta/gameinfo.xml              -> dist/ports/gamelist.xml  (去重生成)
 ```
 
+## Windows 本机编译（.exe）
+
+用于桌面调试和生成界面截图（不产出掌机用的 aarch64 程序）：
+
+```bash
+# 编译全部游戏；也可只编译一个：bash scripts/build-windows.sh tetris
+bash scripts/build-windows.sh
+
+# 只打印命令、不实际编译（检查环境/参数）
+bash scripts/build-windows.sh --dry-run
+```
+
+脚本用 CMake + vcpkg（`vcpkg.json` 清单自动安装 SDL2），默认生成器为 `Visual Studio 17 2022` / `x64` / `x64-windows`。可用环境变量覆盖：
+
+| 变量 | 默认 | 说明 |
+|:---|:---|:---|
+| `VCPKG_ROOT` | 自动探测 `D:/Projects/vcpkg`、`C:/vcpkg`、`~/vcpkg` | vcpkg 目录 |
+| `CMAKE_GENERATOR` | `Visual Studio 17 2022` | 例如改成 `Visual Studio 18 2026` |
+| `CMAKE_GENERATOR_PLATFORM` | `x64` | 目标架构 |
+| `VCPKG_TARGET_TRIPLET` | `x64-windows` | vcpkg triplet |
+
+产物在各游戏的 `build-windows/Release/*.exe`（该目录已 gitignore）。部分游戏支持 `--self-test` 与 `--snapshot` 生成截图，详见各子项目 README。
+
 ## 部署
 
 把 `dist/ports/` **整个目录**复制到 SD 卡的 `ports`（或掌机的 `roms/ports`），覆盖前建议备份原 gamelist.xml。目录层级不能改：启动器 `.sh` 和数据目录必须在同一层（ports 根），否则 EmulationStation 看不到游戏。
 
 ## 新增游戏
 
-见根目录 `README.md` 的「新增游戏」章节。若游戏没有二进制（如 tetris），`package.sh` 会跳过并提示先编译。
+见根目录 `README.md` 的「新增游戏」章节。若游戏还没有二进制，`package.sh` 会跳过并提示先编译（交叉编译用 `build-all.sh`，Windows 本机调试用 `build-windows.sh`）。

@@ -9,6 +9,8 @@
 
 A native poker-table collection for the R36S: Dou Dizhu (Fight the Landlord) and Sheng Ji (Level/80-points tractor), fully self-contained art, CJK bitmap font and synthesized sounds.
 
+![扑克牌桌界面](assets/cover.png)
+
 ## 运行 / Install
 
 PortMaster 包：解压后得到根目录启动器 `扑克牌桌.sh` 和游戏目录 `poker/`，开箱即玩，只需系统自带的 SDL2。
