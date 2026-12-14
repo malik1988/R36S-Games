@@ -33,7 +33,7 @@
 # 交叉编译（Docker + aarch64 工具链）
 docker build -t r36s-wordpet-cross -f Dockerfile.cross .
 # Windows 本机（仓库根目录，Visual Studio + vcpkg）
-../../scripts/build-windows.sh wordpet
+..\..\scripts\build-windows.cmd wordpet
 ```
 
 产物：`wordpet.aarch64`。`third_party/minimp3` 用于 mp3 解码，`tools/mp3_to_wav.cpp` 等工具用于词库音频预处理。构建产物不入库，由仓库根目录的 `scripts/package.sh` 组装到 `dist/ports/`。

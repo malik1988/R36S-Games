@@ -33,7 +33,7 @@ PortMaster 包：根目录启动器 `3D桌球.sh` + 数据目录 `billiards3d/`�
 # 交叉编译（Docker + aarch64 工具链）
 ./build-cross.sh
 # Windows 本机（仓库根目录，Visual Studio + vcpkg）
-../../scripts/build-windows.sh billiards3d
+..\..\scripts\build-windows.cmd billiards3d
 ```
 
 产物：`billiards3d.aarch64`（ELF aarch64，动态链接 libSDL2-2.0.so.0）。构建产物不入库，由仓库根目录的 `scripts/package.sh` 组装到 `dist/ports/`。

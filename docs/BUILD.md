@@ -29,22 +29,27 @@ src/*/meta/gameinfo.xml              -> dist/ports/gamelist.xml  (去重生成)
 
 ## Windows 本机编译（.exe）
 
-用于桌面调试和生成界面截图（不产出掌机用的 aarch64 程序）：
+用于桌面调试和生成界面截图（不产出掌机用的 aarch64 程序）。逻辑在 `scripts/build-windows.ps1`，`scripts/build-windows.cmd` 是封装入口：
 
-```bash
-# 编译全部游戏；也可只编译一个：bash scripts/build-windows.sh tetris
-bash scripts/build-windows.sh
+- **双击 `scripts\build-windows.cmd`**：编译全部游戏，结束后窗口停住
+- **把游戏文件夹（如 `src\tetris`）或项目根目录直接拖到 `build-windows.cmd` 上**：只编译对应游戏
+- **命令行调用**：
 
-# 只打印命令、不实际编译（检查环境/参数）
-bash scripts/build-windows.sh --dry-run
+```bat
+scripts\build-windows.cmd                  :: 全部
+scripts\build-windows.cmd tetris poker     :: 指定多个
+scripts\build-windows.cmd -DryRun          :: 只打印命令
 ```
 
-脚本用 CMake + vcpkg（`vcpkg.json` 清单自动安装 SDL2），默认生成器为 `Visual Studio 17 2022` / `x64` / `x64-windows`。可用环境变量覆盖：
+PowerShell 直接调用：`pwsh -File scripts\build-windows.ps1 tetris -DryRun`
+
+脚本用 CMake + vcpkg（`vcpkg.json` 清单自动安装 SDL2），自动探测本机 Visual Studio（18 → `Visual Studio 18 2026`，17 → `Visual Studio 17 2022`）及其自带 CMake。可用环境变量覆盖：
 
 | 变量 | 默认 | 说明 |
 |:---|:---|:---|
-| `VCPKG_ROOT` | 自动探测 `D:/Projects/vcpkg`、`C:/vcpkg`、`~/vcpkg` | vcpkg 目录 |
-| `CMAKE_GENERATOR` | `Visual Studio 17 2022` | 例如改成 `Visual Studio 18 2026` |
+| `VCPKG_ROOT` | 自动探测 `D:\Projects\vcpkg`、`C:\vcpkg`、`%USERPROFILE%\vcpkg` | vcpkg 目录 |
+| `CMAKE` | PATH 或 VS 自带 CMake | cmake.exe 路径 |
+| `CMAKE_GENERATOR` | 按已装 VS 自动选择 | 例如 `Visual Studio 18 2026` |
 | `CMAKE_GENERATOR_PLATFORM` | `x64` | 目标架构 |
 | `VCPKG_TARGET_TRIPLET` | `x64-windows` | vcpkg triplet |
 
@@ -56,4 +61,4 @@ bash scripts/build-windows.sh --dry-run
 
 ## 新增游戏
 
-见根目录 `README.md` 的「新增游戏」章节。若游戏还没有二进制，`package.sh` 会跳过并提示先编译（交叉编译用 `build-all.sh`，Windows 本机调试用 `build-windows.sh`）。
+见根目录 `README.md` 的「新增游戏」章节。若游戏还没有二进制，`package.sh` 会跳过并提示先编译（交叉编译用 `build-all.sh`，Windows 本机调试用 `build-windows.cmd`）。

@@ -41,7 +41,7 @@ ports/                  仓库根
 bash scripts/build-all.sh
 
 # Windows 本机（Visual Studio + vcpkg，产出 .exe，便于调试/截图）
-bash scripts/build-windows.sh
+scripts\build-windows.cmd
 
 # 组装制品 + 生成 gamelist.xml + 校验
 bash scripts/package.sh

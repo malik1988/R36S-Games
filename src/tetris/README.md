@@ -37,7 +37,7 @@ export R36S_NO_AA=1   # 关闭抗锯齿（更快）
 # 交叉编译（Docker + aarch64 工具链）
 ./build-cross.sh
 # Windows 本机（仓库根目录，Visual Studio + vcpkg）
-../../scripts/build-windows.sh tetris
+..\..\scripts\build-windows.cmd tetris
 ```
 
 产物：`tetris.aarch64`。源码含自检与截图模式：
