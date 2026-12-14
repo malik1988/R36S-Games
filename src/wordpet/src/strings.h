@@ -1,0 +1,46 @@
+#ifndef R36S_WORDPET_STRINGS_H
+#define R36S_WORDPET_STRINGS_H
+
+/* UTF-8 strings rendered with the bundled 32px grayscale Chinese atlas. */
+#define STR_TITLE "单词小宠"
+#define STR_SUBTITLE "中文选英文"
+#define STR_BANK_SELECT "选择词库"
+#define STR_BANK_EMPTY "未找到词库"
+#define STR_BANK_WORDS "词"
+#define STR_QUESTION "选出正确的单词"
+#define STR_CORRECT "答对了！"
+#define STR_WRONG "再想想～"
+#define STR_RESULT "本轮结束"
+#define STR_RETRY "再来一轮"
+#define STR_BYE "下次见"
+#define STR_PET_WAIT "小宠在等你"
+#define STR_PET_HAPPY "太棒啦！"
+#define STR_PET_SAD "加油！"
+
+#define STR_MODE_SELECT "选择游戏模式"
+#define STR_MODE_CLASSIC "经典模式"
+#define STR_MODE_CLASSIC_DESC "答对一题加一分"
+#define STR_MODE_COMBO "连击模式"
+#define STR_MODE_COMBO_DESC "连击越高奖励越多"
+#define STR_MODE_TIMED "限时模式"
+#define STR_MODE_TIMED_DESC "答得越快奖励越高"
+#define STR_MODE_GROW "养成模式"
+#define STR_MODE_GROW_DESC "收集爱心一起进化"
+#define STR_MODE_LISTEN "听音模式"
+#define STR_MODE_LISTEN_DESC "听发音选单词"
+#define STR_MODE_FIND "找单词"
+#define STR_MODE_FIND_DESC "找出单词得分"
+#define STR_LISTEN_QUESTION "听发音，选单词"
+#define STR_FIND_QUESTION "找出单词"
+#define STR_FIND_SUBMIT "A MARK  B CANCEL"
+#define STR_AUDIO_NONE "无音频"
+
+#define STR_MENU_TITLE "暂停菜单"
+#define STR_MENU_RESUME "继续游戏"
+#define STR_MENU_RESTART "重新开始"
+#define STR_MENU_QUIT "退出游戏"
+#define STR_EVOLVE "进化啦！"
+#define STR_TIMEOUT "时间到"
+#define STR_HEARTS "爱心"
+
+#endif

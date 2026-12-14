@@ -1,0 +1,18 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Use HTTP mirrors so the minimal base image does not need ca-certificates.
+# deb options like [arch=...] must appear before the URI.
+RUN dpkg --add-architecture arm64 \
+ && printf 'deb [arch=amd64] http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy main restricted universe multiverse\ndeb [arch=amd64] http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-updates main restricted universe multiverse\ndeb [arch=amd64] http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-security main restricted universe multiverse\n' > /etc/apt/sources.list \
+ && printf 'deb [arch=arm64] http://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/ jammy main restricted universe multiverse\ndeb [arch=arm64] http://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/ jammy-updates main restricted universe multiverse\ndeb [arch=arm64] http://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/ jammy-security main restricted universe multiverse\n' > /etc/apt/sources.list.d/arm64.list \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends \
+      gcc-aarch64-linux-gnu \
+      libc6-dev:arm64 \
+      libsdl2-dev:arm64 \
+      file \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src

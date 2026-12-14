@@ -1,0 +1,192 @@
+"""Generate the game's 32x32 grayscale Chinese glyph header using Windows GDI.
+
+No third-party Python packages are needed. Run from anywhere:
+    py -3 wordpet/tools/gen_cjk_font.py
+"""
+from __future__ import annotations
+
+import ctypes
+import pathlib
+import sys
+from ctypes import wintypes
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+FONT_PATH = pathlib.Path(r"C:\Windows\Fonts\simhei.ttf")
+FONT_FACE = "SimHei"
+GGO_GRAY8_BITMAP = 4
+FR_PRIVATE = 0x10
+GLYPH_ERROR = 0xFFFFFFFF
+GLYPH_SIZE = 32
+
+
+class POINT(ctypes.Structure):
+    _fields_ = [("x", wintypes.LONG), ("y", wintypes.LONG)]
+
+
+class GLYPHMETRICS(ctypes.Structure):
+    _fields_ = [
+        ("gmBlackBoxX", wintypes.UINT),
+        ("gmBlackBoxY", wintypes.UINT),
+        ("gmptGlyphOrigin", POINT),
+        ("gmCellIncX", wintypes.SHORT),
+        ("gmCellIncY", wintypes.SHORT),
+    ]
+
+
+class FIXED(ctypes.Structure):
+    _fields_ = [("value", wintypes.LONG)]
+
+
+class MAT2(ctypes.Structure):
+    _fields_ = [
+        ("eM11", FIXED),
+        ("eM12", FIXED),
+        ("eM21", FIXED),
+        ("eM22", FIXED),
+    ]
+
+
+def utf8_chars(paths: list[pathlib.Path]) -> set[int]:
+    result: set[int] = set()
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        for unit in text:
+            cp = ord(unit)
+            if 0x3000 <= cp <= 0x9FFF:
+                result.add(cp)
+    return result
+
+
+def load_font():
+    gdi = ctypes.WinDLL("gdi32", use_last_error=True)
+    gdi.AddFontResourceExW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.LPVOID]
+    gdi.AddFontResourceExW.restype = ctypes.c_int
+    gdi.RemoveFontResourceExW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.LPVOID]
+    gdi.RemoveFontResourceExW.restype = ctypes.c_int
+    gdi.CreateFontW.argtypes = [ctypes.c_int] * 8 + [wintypes.DWORD] * 5 + [wintypes.LPCWSTR]
+    gdi.CreateFontW.restype = wintypes.HFONT
+    gdi.CreateCompatibleDC.argtypes = [wintypes.HDC]
+    gdi.CreateCompatibleDC.restype = wintypes.HDC
+    gdi.SelectObject.argtypes = [wintypes.HDC, wintypes.HGDIOBJ]
+    gdi.SelectObject.restype = wintypes.HGDIOBJ
+    gdi.GetGlyphOutlineW.argtypes = [
+        wintypes.HDC,
+        wintypes.UINT,
+        wintypes.UINT,
+        ctypes.POINTER(GLYPHMETRICS),
+        wintypes.DWORD,
+        wintypes.LPVOID,
+        ctypes.POINTER(MAT2),
+    ]
+    gdi.GetGlyphOutlineW.restype = ctypes.c_uint
+    gdi.DeleteDC.argtypes = [wintypes.HDC]
+    gdi.DeleteDC.restype = wintypes.BOOL
+    gdi.DeleteObject.argtypes = [wintypes.HGDIOBJ]
+    gdi.DeleteObject.restype = wintypes.BOOL
+
+    if not gdi.AddFontResourceExW(str(FONT_PATH), FR_PRIVATE, None):
+        raise RuntimeError("AddFontResourceExW failed for " + str(FONT_PATH))
+    # Height 32px; DEFAULT_CHARSET, OUT_TT_PRECIS, CLIP_DEFAULT_PRECIS,
+    # DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE.
+    font = gdi.CreateFontW(
+        32, 0, 0, 0, 400, 0, 0, 0,
+        1, 4, 0, 0, 0, FONT_FACE,
+    )
+    if not font:
+        gdi.RemoveFontResourceExW(str(FONT_PATH), FR_PRIVATE, None)
+        raise RuntimeError("CreateFontW failed for " + FONT_FACE)
+    dc = gdi.CreateCompatibleDC(None)
+    old_font = gdi.SelectObject(dc, font)
+    return gdi, dc, font, old_font
+
+
+def glyph_pixels(gdi, dc, cp: int) -> list[int]:
+    metrics = GLYPHMETRICS()
+    matrix = MAT2(FIXED(1 << 16), FIXED(0), FIXED(0), FIXED(1 << 16))
+    size = gdi.GetGlyphOutlineW(
+        dc, cp, GGO_GRAY8_BITMAP, ctypes.byref(metrics), 0, None, ctypes.byref(matrix))
+    if size in (0, GLYPH_ERROR):
+        return [0] * (GLYPH_SIZE * GLYPH_SIZE)
+    buffer = ctypes.create_string_buffer(size)
+    result = gdi.GetGlyphOutlineW(
+        dc, cp, GGO_GRAY8_BITMAP, ctypes.byref(metrics), size, buffer, ctypes.byref(matrix))
+    if result in (0, GLYPH_ERROR):
+        return [0] * (GLYPH_SIZE * GLYPH_SIZE)
+
+    width = metrics.gmBlackBoxX
+    height = metrics.gmBlackBoxY
+    stride = ((width + 3) // 4) * 4
+    x0 = (GLYPH_SIZE - width) // 2
+    y0 = (GLYPH_SIZE - height) // 2
+    pixels = [0] * (GLYPH_SIZE * GLYPH_SIZE)
+    data = buffer.raw
+    for y in range(height):
+        dy = y0 + y
+        if dy < 0 or dy >= GLYPH_SIZE:
+            continue
+        row_start = y * stride
+        for x in range(width):
+            dx = x0 + x
+            if dx < 0 or dx >= GLYPH_SIZE:
+                continue
+            alpha = data[row_start + x]
+            pixels[dy * GLYPH_SIZE + dx] = alpha
+    return pixels
+
+
+def main() -> int:
+    if sys.platform != "win32":
+        print("This generator requires Windows GDI.", file=sys.stderr)
+        return 1
+    if not FONT_PATH.exists():
+        raise RuntimeError("font not found: " + str(FONT_PATH))
+
+    codepoints = sorted(utf8_chars([SRC / "vocab.h", SRC / "strings.h"]))
+    gdi, dc, font, old_font = load_font()
+    lines = [
+        "#ifndef R36S_WORDPET_CJK_FONT_H",
+        "#define R36S_WORDPET_CJK_FONT_H",
+        "",
+        "/* Generated 32x32 grayscale Chinese glyphs for the game. */",
+        "#define CJK_GLYPH_SIZE 32",
+        "",
+        "struct CjkGlyph {",
+        "    unsigned int codepoint;",
+        "    unsigned char pixels[CJK_GLYPH_SIZE * CJK_GLYPH_SIZE];",
+        "};",
+        "",
+        "static const CjkGlyph kCjkGlyphs[] = {",
+    ]
+    raw_glyphs: list[tuple[int, list[int]]] = []
+    try:
+        for cp in codepoints:
+            raw_glyphs.append((cp, glyph_pixels(gdi, dc, cp)))
+    finally:
+        gdi.SelectObject(dc, old_font)
+        gdi.DeleteObject(font)
+        gdi.DeleteDC(dc)
+        gdi.RemoveFontResourceExW(str(FONT_PATH), FR_PRIVATE, None)
+
+    # GDI's gray levels vary with the font/quality; normalize to the full
+    # 0..255 alpha range actually present in this atlas.
+    peak = max(1, max(max(pixels) for _, pixels in raw_glyphs))
+    for cp, pixels in raw_glyphs:
+        values = ", ".join(str(min(255, value * 255 // peak)) for value in pixels)
+        lines.append("    {0x%04X, {%s}}," % (cp, values))
+
+    lines.extend([
+        "};",
+        "",
+        "#define CJK_GLYPH_COUNT ((int)(sizeof(kCjkGlyphs) / sizeof(kCjkGlyphs[0])))",
+        "",
+        "#endif",
+        "",
+    ])
+    (SRC / "cjk_font.h").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    print("Generated %d 32px grayscale glyphs into %s" % (len(codepoints), SRC / "cjk_font.h"))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

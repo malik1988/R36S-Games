@@ -1,0 +1,8 @@
+{
+  "name": "r36s-poker",
+  "version-string": "1.0.0",
+  "description": "Poker table (Dou Dizhu + Sheng Ji) for R36S / ArkOS",
+  "dependencies": [
+    "sdl2"
+  ]
+}

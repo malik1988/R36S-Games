@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./五子棋.sh</path>
+    <name>五子棋</name>
+    <desc>五子棋：15x15 棋盘，单人挑战三档难度的电脑或双人同机对战。方向键移动光标，A 落子、B 悔棋、X 提示、Y 重开、START 暂停；黑棋先行，横竖斜任意方向五连即胜。</desc>
+    <releasedate>20261211T000000</releasedate>
+    <developer>R36S Local Port</developer>
+    <publisher>R36S Local Port</publisher>
+    <genre>Board, Puzzle</genre>
+    <image>./images/五子棋.png</image>
+  </game>
+</gameList>

@@ -1,0 +1,9 @@
+# Launchers must stay LF for ArkOS / EmulationStation.
+*.sh text eol=lf
+*.py text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.png binary
+*.aarch64 binary
+*.squashfs binary

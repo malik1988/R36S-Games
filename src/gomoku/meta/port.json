@@ -1,0 +1,17 @@
+{
+  "attr": {
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": "2.31",
+    "runtime": [],
+    "title": "五子棋"
+  },
+  "items": [
+    "五子棋.sh",
+    "gomoku/"
+  ],
+  "items_opt": [],
+  "name": "gomoku.zip",
+  "version": 1
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./3D桌球.sh</path>
+    <name>3D桌球</name>
+    <desc>3D 桌球：带透视球台、瞄准辅助线、物理碰撞与电脑对手的迷你台球游戏。方向键瞄准/调力度，A 键击球。</desc>
+    <releasedate>20261209T000000</releasedate>
+    <developer>R36S Local Port</developer>
+    <publisher>R36S Local Port</publisher>
+    <genre>Sports, Arcade</genre>
+    <image>./images/3D桌球.png</image>
+  </game>
+</gameList>

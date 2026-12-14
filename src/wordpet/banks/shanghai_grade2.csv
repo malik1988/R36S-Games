@@ -1,0 +1,106 @@
+word,meaning,audio
+morning,早晨,grade2_audio/morning.mp3
+afternoon,下午,grade2_audio/afternoon.mp3
+evening,晚上,grade2_audio/evening.mp3
+night,夜晚,grade2_audio/night.mp3
+boy,男孩,grade2_audio/boy.mp3
+girl,女孩,grade2_audio/girl.mp3
+big,大的,grade2_audio/big.mp3
+small,小的,grade2_audio/small.mp3
+seven,七,grade2_audio/seven.mp3
+eight,八,grade2_audio/eight.mp3
+nine,九,grade2_audio/nine.mp3
+ten,十,grade2_audio/ten.mp3
+run,跑,grade2_audio/run.mp3
+write,写,grade2_audio/write.mp3
+swim,游泳,grade2_audio/swim.mp3
+fly,飞,grade2_audio/fly.mp3
+young,年轻的,grade2_audio/young.mp3
+old,年老的/旧的,grade2_audio/old.mp3
+hair,头发,grade2_audio/hair.mp3
+head,头,grade2_audio/head.mp3
+face,脸,grade2_audio/face.mp3
+slide,滑梯,grade2_audio/slide.mp3
+swing,秋千,grade2_audio/swing.mp3
+seesaw,跷跷板,grade2_audio/seesaw.wav
+bag,包,grade2_audio/bag.mp3
+box,盒子,grade2_audio/box.mp3
+desk,书桌,grade2_audio/desk.mp3
+chair,椅子,grade2_audio/chair.mp3
+bowl,碗,grade2_audio/bowl.mp3
+plate,盘子,grade2_audio/plate.mp3
+spoon,勺子,grade2_audio/spoon.mp3
+chopsticks,筷子,grade2_audio/chopsticks.wav
+sun,太阳,grade2_audio/sun.mp3
+moon,月亮,grade2_audio/moon.mp3
+star,星星,grade2_audio/star.mp3
+fox,狐狸,grade2_audio/fox.mp3
+hippo,河马,
+meat,肉,grade2_audio/meat.mp3
+grass,草,grade2_audio/grass.mp3
+flower,花,grade2_audio/flower.mp3
+tree,树,grade2_audio/tree.mp3
+get up,起床,grade2_audio/get_up.wav
+brush my teeth,刷牙,grade2_audio/brush_my_teeth.wav
+wash my face,洗脸,grade2_audio/wash_my_face.wav
+have breakfast,吃早餐,grade2_audio/have_breakfast.wav
+on the desk,在书桌上,grade2_audio/on_the_desk.wav
+in the box,在盒子里,grade2_audio/in_the_box.wav
+by car,乘小汽车,grade2_audio/by_car.wav
+by bus,乘公共汽车,grade2_audio/by_bus.wav
+feed the cows,喂奶牛,grade2_audio/feed_the_cows.wav
+see a film,看电影,grade2_audio/see_a_film.wav
+visit Grandma and Grandpa,看望爷爷奶奶,grade2_audio/visit_grandma_and_grandpa.wav
+have a good time,玩得开心,grade2_audio/have_a_good_time.wav
+do the housework,做家务,grade2_audio/do_the_housework.wav
+tidy my room,整理房间,grade2_audio/tidy_my_room.wav
+make the bed,铺床,grade2_audio/make_the_bed.wav
+dish,盘子,grade2_audio/dish.mp3
+happy,高兴的,grade2_audio/happy.mp3
+excited,兴奋的,grade2_audio/excited.mp3
+upset,难过的,grade2_audio/upset.mp3
+angry,生气的,grade2_audio/angry.mp3
+play music,播放音乐,grade2_audio/play_music.wav
+sing and dance,唱歌跳舞,grade2_audio/sing_and_dance.wav
+talk with the baby,和宝宝说话,grade2_audio/talk_with_the_baby.wav
+play a game,玩游戏,grade2_audio/play_a_game.wav
+share,分享,grade2_audio/share.mp3
+have a go,试一试,
+nice,友善的/好的,grade2_audio/nice.mp3
+cook,厨师,grade2_audio/cook.mp3
+great,太棒了,grade2_audio/great.mp3
+teacher,老师,grade2_audio/teacher.mp3
+leaf,树叶,
+duck,鸭子,grade2_audio/duck.mp3
+pond,池塘,grade2_audio/pond.mp3
+frog,青蛙,grade2_audio/frog.mp3
+lake,湖,grade2_audio/lake.mp3
+fish,鱼,grade2_audio/fish.mp3
+river,河,grade2_audio/river.mp3
+shark,鲨鱼,grade2_audio/shark.mp3
+sea,海,grade2_audio/sea.mp3
+wash my hands,洗手,grade2_audio/wash_my_hands.wav
+before eating,饭前,grade2_audio/before_eating.wav
+after using the toilet,便后,
+dirty,脏的,grade2_audio/dirty.mp3
+clean,干净的,grade2_audio/clean.mp3
+drink some milk,喝些牛奶,grade2_audio/drink_some_milk.wav
+say good night,道晚安,grade2_audio/say_good_night.wav
+sleep,睡觉,grade2_audio/sleep.mp3
+read a story,读故事,grade2_audio/read_a_story.wav
+white,白色,grade2_audio/white.mp3
+purple,紫色,grade2_audio/purple.mp3
+pink,粉色,grade2_audio/pink.mp3
+orange,橙色,grade2_audio/orange.mp3
+brown,棕色,grade2_audio/brown.mp3
+black,黑色,grade2_audio/black.mp3
+soft,软的,grade2_audio/soft.mp3
+hard,硬的,grade2_audio/hard.mp3
+rough,粗糙的,grade2_audio/rough.mp3
+smooth,光滑的,grade2_audio/smooth.mp3
+train,火车,grade2_audio/train.mp3
+bus,公共汽车,grade2_audio/bus.mp3
+car,小汽车,grade2_audio/car.mp3
+van,面包车,grade2_audio/van.mp3
+bicycle,自行车,grade2_audio/bicycle.mp3
+ship,轮船,grade2_audio/ship.mp3

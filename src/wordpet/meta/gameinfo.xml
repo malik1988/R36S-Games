@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./背单词.sh</path>
+    <name>背单词</name>
+    <desc>单词小宠：支持 CSV 预编译为内嵌中文点阵与发音音频的 .wbp 词库插件。流程为先选游戏模式、再选词库；模式含经典/连击/限时/养成/听音/找单词。找单词模式在 8×8 字母格中用方向键移动光标，A 选起点与终点划出隐藏单词，B 取消。</desc>
+    <releasedate>20261210T000000</releasedate>
+    <developer>R36S Local Port</developer>
+    <publisher>R36S Local Port</publisher>
+    <genre>Educational, Puzzle</genre>
+    <image>./images/背单词.png</image>
+  </game>
+</gameList>

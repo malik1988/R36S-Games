@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./扑克牌桌.sh</path>
+    <name>扑克牌桌</name>
+    <desc>扑克牌桌：内含斗地主与升级两种玩法。斗地主为三人叫分抢地主、炸弹春天翻倍；升级为四人两队、两副牌，亮主扣底、跟牌赢分、80 分上台、打级过 A。方向键选牌，A 选牌/出牌，Y 出牌/扣底，X 提示，B 取消，SELECT 查看规则。</desc>
+    <releasedate>20261213T000000</releasedate>
+    <developer>R36S Local Port</developer>
+    <publisher>R36S Local Port</publisher>
+    <genre>Cards, Board</genre>
+    <image>./images/扑克牌桌.png</image>
+  </game>
+</gameList>

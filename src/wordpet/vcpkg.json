@@ -1,0 +1,8 @@
+{
+  "name": "r36s-wordpet",
+  "version-string": "1.0.0",
+  "description": "Chinese vocabulary quiz with an interactive pet for R36S / ArkOS",
+  "dependencies": [
+    "sdl2"
+  ]
+}
