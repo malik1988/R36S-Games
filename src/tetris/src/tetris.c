@@ -179,7 +179,7 @@ void tetris_init(Tetris *g, TetrisMode mode, unsigned seed)
     int i;
     memset(g, 0, sizeof(*g));
     g->mode = (mode >= 0 && mode < TETRIS_MODE_COUNT) ? mode : TETRIS_MODE_MARATHON;
-    g->rng = seed ? (int)seed : 0x9E3779B9;
+    g->rng = seed ? (int)seed : (int)0x9E3779B9;
     g->combo = -1;
     g->level = 1;
     g->bagPos = 7;

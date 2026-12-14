@@ -92,6 +92,18 @@ static void drawBlock(SDL_Renderer *r, int px, int py, int type, int ghost)
         return;
     }
     fillRect(r, px + 1, py + 1, CELL - 2, CELL - 2, c);
+    /* Soft, alpha-blended rim: gives block edges an anti-aliased look and
+       becomes genuinely smooth when the 2x AA target is filtered down. */
+    {
+        SDL_Color edge = c;
+        edge.a = 110;
+        SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
+        fillRect(r, px + 2, py, CELL - 4, 1, edge);
+        fillRect(r, px + 2, py + CELL - 1, CELL - 4, 1, edge);
+        fillRect(r, px, py + 2, 1, CELL - 4, edge);
+        fillRect(r, px + CELL - 1, py + 2, 1, CELL - 4, edge);
+        SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_NONE);
+    }
     light.r = (unsigned char)(c.r > 200 ? 255 : c.r + 45);
     light.g = (unsigned char)(c.g > 200 ? 255 : c.g + 45);
     light.b = (unsigned char)(c.b > 200 ? 255 : c.b + 45);
@@ -128,18 +140,27 @@ static void drawBoard(SDL_Renderer *r, const Tetris *g)
     }
 
     if (!g->gameOver) {
+        /* Clip pieces to the board so cells spawning above the visible area
+           (including ghost cells) are drawn correctly at the top edge. */
+        SDL_Rect clip;
+        clip.x = BOARD_X;
+        clip.y = BOARD_Y;
+        clip.w = TETRIS_BOARD_W * CELL;
+        clip.h = TETRIS_VISIBLE_H * CELL;
+        SDL_RenderSetClipRect(r, &clip);
         tetris_pieceCells(g->type, g->rot, g->x, g->y, cells);
         for (x = 0; x < 4; ++x) {
             int px = BOARD_X + cells[x][0] * CELL;
             int py = BOARD_Y + (cells[x][1] - 2) * CELL;
-            if (py >= BOARD_Y) drawBlock(r, px, py, g->type, 0);
+            drawBlock(r, px, py, g->type, 0);
         }
         tetris_ghostCells(g, cells);
         for (x = 0; x < 4; ++x) {
             int px = BOARD_X + cells[x][0] * CELL;
             int py = BOARD_Y + (cells[x][1] - 2) * CELL;
-            if (py >= BOARD_Y) drawBlock(r, px, py, g->type, 1);
+            drawBlock(r, px, py, g->type, 1);
         }
+        SDL_RenderSetClipRect(r, NULL);
     }
 }
 
@@ -254,12 +275,15 @@ void renderFrame(SDL_Renderer *r, const Tetris *g, Screen screen, int menuIndex)
     SDL_SetRenderDrawColor(r, C_BG.r, C_BG.g, C_BG.b, 255);
     SDL_RenderClear(r);
     drawText(r, 26, 12, "R36S TETRIS", 1, C_ACCENT);
-    drawBoard(r, g);
-    drawHud(r, g);
+    /* Menu and pause are full-screen overlays: don't show the board behind them. */
+    if (screen == SCREEN_PLAY || screen == SCREEN_OVER) {
+        drawBoard(r, g);
+        drawHud(r, g);
+    }
     if (screen == SCREEN_MENU) drawMenu(r, menuIndex);
     if (screen == SCREEN_PAUSE) drawPause(r);
     if (screen == SCREEN_OVER) drawGameOver(r, g);
-    SDL_RenderPresent(r);
+    /* Present is handled by main.c after the AA downsample (frameEnd). */
 }
 
 static void put32(unsigned char *p, unsigned int v)

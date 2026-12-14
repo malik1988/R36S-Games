@@ -1,0 +1,17 @@
+{
+  "attr": {
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": "2.31",
+    "runtime": [],
+    "title": "俄罗斯方块"
+  },
+  "items": [
+    "俄罗斯方块.sh",
+    "tetris/"
+  ],
+  "items_opt": [],
+  "name": "tetris.zip",
+  "version": 1
+}

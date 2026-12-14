@@ -35,3 +35,7 @@ if(MSVC)
 else()
     target_compile_options(tetris PRIVATE -Wall -Wextra)
 endif()
+
+if(CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64")
+    set_target_properties(tetris PROPERTIES OUTPUT_NAME "tetris.aarch64")
+endif()

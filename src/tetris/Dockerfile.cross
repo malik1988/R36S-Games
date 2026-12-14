@@ -12,6 +12,8 @@ RUN dpkg --add-architecture arm64 \
       gcc-aarch64-linux-gnu \
       libc6-dev:arm64 \
       libsdl2-dev:arm64 \
+      cmake \
+      make \
       file \
  && rm -rf /var/lib/apt/lists/*
 

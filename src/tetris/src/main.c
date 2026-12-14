@@ -24,6 +24,51 @@ static void drainSfx(App *app)
     if (sfx != TETRIS_SFX_NONE) audioPlay(app->audio, sfx, param);
 }
 
+/* Anti-aliasing: rasterise at 2x into an offscreen target and filter it down.
+   R36S_NO_AA=1 disables it for slower setups. */
+static int aaWanted(void)
+{
+    return getenv("R36S_NO_AA") == NULL;
+}
+
+static SDL_Texture *createAaTarget(SDL_Renderer *renderer)
+{
+    SDL_Texture *tex;
+    if (!aaWanted()) return NULL;
+    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "linear");
+    tex = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
+                            SDL_TEXTUREACCESS_TARGET, VIEW_W * 2, VIEW_H * 2);
+    if (!tex) {
+        fprintf(stderr, "AA target unavailable, using direct rendering: %s\n", SDL_GetError());
+    }
+    return tex;
+}
+
+static void frameBegin(SDL_Renderer *renderer, SDL_Texture *aaTex)
+{
+    if (!aaTex) return;
+    if (SDL_SetRenderTarget(renderer, aaTex) < 0 && getenv("TETRIS_DEBUG_AA")) {
+        fprintf(stderr, "AA SetRenderTarget failed: %s\n", SDL_GetError());
+    }
+    /* Keep the 640x480 logical scene: SDL rasterises it at the target's 2x
+       output size, then frameEnd filters it back down to the window. */
+    SDL_RenderSetLogicalSize(renderer, VIEW_W, VIEW_H);
+}
+
+static void frameEnd(SDL_Renderer *renderer, SDL_Texture *aaTex)
+{
+    if (!aaTex) {
+        SDL_RenderPresent(renderer);
+        return;
+    }
+    SDL_SetRenderTarget(renderer, NULL);
+    SDL_RenderSetLogicalSize(renderer, VIEW_W, VIEW_H);
+    if (SDL_RenderCopy(renderer, aaTex, NULL, NULL) < 0 && getenv("TETRIS_DEBUG_AA")) {
+        fprintf(stderr, "AA RenderCopy failed: %s\n", SDL_GetError());
+    }
+    SDL_RenderPresent(renderer);
+}
+
 static void onAction(InputAction action, void *user)
 {
     App *app = (App *)user;
@@ -193,6 +238,8 @@ static int runGame(unsigned seed, TetrisMode startMode)
         fprintf(stderr, "SDL_Init failed: %s\n", SDL_GetError());
         return 1;
     }
+    /* Scale quality is read when textures/renderer are created. */
+    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "linear");
     window = SDL_CreateWindow("R36S Tetris", SDL_WINDOWPOS_CENTERED,
                               SDL_WINDOWPOS_CENTERED, VIEW_W, VIEW_H, SDL_WINDOW_SHOWN);
     if (!window) {
@@ -209,6 +256,7 @@ static int runGame(unsigned seed, TetrisMode startMode)
         return 1;
     }
     SDL_RenderSetLogicalSize(renderer, VIEW_W, VIEW_H);
+    SDL_Texture *aaTex = createAaTarget(renderer);
 
     for (i = 0; i < SDL_NumJoysticks(); ++i) {
         if (SDL_IsGameController(i)) {
@@ -246,10 +294,13 @@ static int runGame(unsigned seed, TetrisMode startMode)
             if (app.game.gameOver) app.screen = SCREEN_OVER;
             drainSfx(&app);
         }
+        frameBegin(renderer, aaTex);
         renderFrame(renderer, &app.game, app.screen, app.menuIndex);
+        frameEnd(renderer, aaTex);
         SDL_Delay(2);
     }
 
+    if (aaTex) SDL_DestroyTexture(aaTex);
     if (pad) SDL_GameControllerClose(pad);
     audioDestroy(app.audio);
     inputDestroy(app.input);
@@ -270,6 +321,7 @@ static int runSnapshot(const char *path, TetrisMode mode)
         fprintf(stderr, "SDL_Init failed: %s\n", SDL_GetError());
         return 1;
     }
+    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "linear");
     window = SDL_CreateWindow("snapshot", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
                               VIEW_W, VIEW_H, SDL_WINDOW_HIDDEN);
     if (!window) {
@@ -285,6 +337,7 @@ static int runSnapshot(const char *path, TetrisMode mode)
         return 1;
     }
     SDL_RenderSetLogicalSize(renderer, VIEW_W, VIEW_H);
+    SDL_Texture *aaTex = createAaTarget(renderer);
     tetris_init(&g, mode, 4242);
     for (y = 0; y < 4; ++y) {
         for (x = 0; x < TETRIS_BOARD_W; ++x) {
@@ -294,9 +347,12 @@ static int runSnapshot(const char *path, TetrisMode mode)
     g.score = 12400;
     g.lines = 23;
     g.level = 3;
+    frameBegin(renderer, aaTex);
     renderFrame(renderer, &g, SCREEN_PLAY, 0);
+    frameEnd(renderer, aaTex);
     ok = renderSaveBmp(renderer, path);
     if (!ok) fprintf(stderr, "renderSaveBmp failed for %s\n", path);
+    if (aaTex) SDL_DestroyTexture(aaTex);
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
